@@ -2,7 +2,7 @@
 
 Pipeline que cruza o crédito rural do Banco Central com a produção agrícola do IBGE, por município, para mostrar onde o financiamento se concentra e onde ele está pesado para o que a terra produz.
 
-**Vídeo de apresentação:** _link a incluir_
+**Vídeo de apresentação:** [Youtube](https://youtu.be/OXLp1-zpuqc)
 
 ## O problema
 
@@ -123,21 +123,7 @@ As outras safras não são tocadas.
 | **LocalExecutor** | O volume cabe em uma máquina; Celery traria Redis e workers sem benefício |
 | **Parquet** | Compacto e fácil de substituir por partição |
 | **PostgreSQL** | Aceita várias tarefas gravando ao mesmo tempo. O DuckDB, considerado no início, só permite um processo gravando por vez |
-
-## Como atende aos requisitos
-
-| Requisito | Implementação |
-|---|---|
-| **Agendamento** | Cron anual (safra) com *catchup* e cron semanal |
-| **Resiliência** | Até 6 novas tentativas com espera crescente, *pool* que limita as consultas e alertas gravados em `ops.alertas` |
-| **Idempotência** | Cada partição é sincronizada com a fonte em uma transação: repetir não duplica |
-| **Modularidade** | Lógica em `src/credito`, testável sem o Airflow; DAGs só orquestram |
-| **Persistência** | Parquet e PostgreSQL em volumes |
-| **Observabilidade** | Interface do Airflow (tarefas com o nome do mês ou safra) e tabelas `ops.cargas` e `ops.alertas` |
-
-**Ver o retry:** acione `credito_rural_semanal` com `simular_falha` ligado. A primeira tentativa de um download falha, e a segunda dá certo.
-
-**Ver a idempotência:** acione `credito_rural_semanal` de novo. Se as fontes não mudaram, esta consulta mostra `"novos": 0`:
+ß
 
 ```bash
 docker compose exec postgres psql -U airflow -d agro -c "SELECT etapa, particao, metricas FROM ops.cargas ORDER BY registrado_em DESC LIMIT 10"
