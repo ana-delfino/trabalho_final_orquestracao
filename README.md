@@ -6,15 +6,26 @@ Pipeline que cruza o crédito rural do Banco Central com a produção agrícola 
 
 ## Sumário
 
-1. [O problema](#o-problema)
-2. [Arquitetura](#arquitetura)
-3. [Estrutura](#estrutura)
-4. [Ferramentas](#ferramentas)
-5. [Como executar](#como-executar)
-6. [Como verificar](#como-verificar)
-7. [Indicadores](#indicadores)
-8. [Requisitos mínimos](#requisitos-mínimos)
-9. [Decisões técnicas](#decisões-técnicas)
+- [🌾 Crédito rural e safra](#-crédito-rural-e-safra)
+  - [Sumário](#sumário)
+  - [O problema](#o-problema)
+  - [Arquitetura](#arquitetura)
+  - [Estrutura](#estrutura)
+  - [Ferramentas](#ferramentas)
+  - [Como executar](#como-executar)
+  - [Como verificar](#como-verificar)
+    - [Testes automatizados](#testes-automatizados)
+    - [Reprocessar uma única safra](#reprocessar-uma-única-safra)
+  - [Indicadores](#indicadores)
+      - [Observações](#observações)
+  - [Requisitos mínimos](#requisitos-mínimos)
+    - [Agendamento ou trigger](#agendamento-ou-trigger)
+    - [Resiliência](#resiliência)
+    - [Idempotência](#idempotência)
+    - [Modularidade](#modularidade)
+    - [Persistência](#persistência)
+    - [Observabilidade](#observabilidade)
+  - [Decisões técnicas](#decisões-técnicas)
 
 ## O problema
 
@@ -168,7 +179,7 @@ As outras safras não são tocadas.
 | `risco` | **alto**: alavancagem entre as 25% maiores da cultura na safra **e** produtividade 10% ou mais abaixo da média. **atenção**: só uma das duas. Lavouras com menos de 100 ha não são avaliadas |
 | `hhi` e `fatia_10_maiores_pct` | Concentração do crédito entre municípios (HHI de 0 a 10.000) |
 
-#### Observações sobre os indicadores
+#### Observações
 
 - **O risco é um sinal, não inadimplência.** As fontes não informam atrasos de pagamento. Os limites (25% e 10%) são escolhas deste projeto.
 - **Safras provisórias.** O IBGE publicou até 2025. As safras 2025/2026 e 2026/2027 usam a produção de 2025 e aparecem com `provisorio = true`. A 2026/2027 ainda está em andamento.
